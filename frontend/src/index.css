@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: theme('colors.background');
+  color: theme('colors.on-background');
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Cyberpunk */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: theme('colors.surface-container-lowest'); }
+::-webkit-scrollbar-thumb { 
+  background: theme('colors.surface-variant'); 
+  border-radius: 4px; 
+  border: 1px solid theme('colors.outline-variant'); 
+}
+::-webkit-scrollbar-thumb:hover { background: theme('colors.primary'); }
+
+/* Utility Classes Tambahan Edelweiss */
+.aether-glow { box-shadow: 0 0 15px rgba(34, 211, 238, 0.5); }
+.aether-text-glow { text-shadow: 0 0 10px rgba(47, 217, 244, 0.5); }
+.steel-edge { border: 1px solid #3d3d3d; }
+.prestige-edge { border: 2px solid #e9c349; }
+.obsidian-border { border: 1px solid #3d3d3d; }
+.input-glow:focus-within { border-color: #22d3ee; box-shadow: 0 0 0 1px #22d3ee; }
+
+.holo-card {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+.holo-card:hover {
+  transform: translateY(-5px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: -5px 10px 20px rgba(0,0,0,0.5), inset 0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.glass-panel { 
+  background: rgba(19, 19, 23, 0.8); 
+  backdrop-filter: blur(12px); 
+  border: 1px solid theme('colors.outline-variant'); 
+}
+
+.btn-primary { @apply bg-primary-container text-black font-body-bold px-lg py-md rounded-lg transition-all duration-200; }
+.btn-primary:hover { @apply aether-glow scale-95; }
+
+.btn-secondary { @apply bg-[#1e293b] text-white font-body-bold px-lg py-md rounded-lg transition-all duration-200; }
+.btn-secondary:hover { @apply bg-surface-container-high; }
+
+.btn-outline { @apply border border-primary text-primary font-body-bold px-lg py-md rounded-lg transition-all duration-200 bg-transparent; }
+.btn-outline:hover { @apply bg-primary/10; }
